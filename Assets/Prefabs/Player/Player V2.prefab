@@ -184,8 +184,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveDistance: 2
-  moveDuration: 0.25
-  rotationDuration: 0.25
+  moveDuration: 0.3
+  rotationDuration: 0.3
 --- !u!114 &5933498267482254140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,10 +344,10 @@ GameObject:
   - component: {fileID: 1433273487699610976}
   - component: {fileID: 2602500056437085368}
   - component: {fileID: 873417699648746795}
-  - component: {fileID: 8329788423543378153}
+  - component: {fileID: 7031873113108651625}
   m_Layer: 0
   m_Name: PlayerBody
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -447,7 +447,7 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &8329788423543378153
+--- !u!54 &7031873113108651625
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -484,9 +484,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6547298322245075151}
   - component: {fileID: 1891217207190946027}
-  - component: {fileID: 4039251912788051867}
   - component: {fileID: 2151096105330285254}
-  - component: {fileID: 1093694734479042026}
   m_Layer: 0
   m_Name: TriggerN (Main)
   m_TagString: Untagged
@@ -530,20 +528,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &4039251912788051867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6861285702637373479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 908ccd51efedddd45983656712dac1a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  interact: {fileID: 0}
-  fight: {fileID: 0}
 --- !u!114 &2151096105330285254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -557,20 +541,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   movementButton: {fileID: 0}
---- !u!114 &1093694734479042026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6861285702637373479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bbccfaa999d6e644be5b95640a23a2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  uiPrefab: {fileID: 0}
-  canvas: {fileID: 0}
 --- !u!1 &7396569807342482961
 GameObject:
   m_ObjectHideFlags: 0
@@ -719,6 +689,7 @@ GameObject:
   - component: {fileID: 7424948058170866210}
   - component: {fileID: 5746161506053775871}
   - component: {fileID: 5500211471813926835}
+  - component: {fileID: 4087520180156232297}
   m_Layer: 0
   m_Name: Point Light
   m_TagString: Untagged
@@ -835,6 +806,21 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &4087520180156232297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8685632215852075810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b39881595d73cc4da66c65e627d3626, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorchScript
+  minIntensity: 20
+  maxIntensity: 25
+  deltaTime: 0.4
 --- !u!1 &8920582768105432342
 GameObject:
   m_ObjectHideFlags: 0

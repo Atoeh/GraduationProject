@@ -196,9 +196,9 @@ MonoBehaviour:
   timerArray:
   - 0
   - 0
-  - 40
   - 60
-  - 80
+  - 100
+  - 140
   timerIndex: 0
   totalUI: {fileID: 7726012031730615509}
   textObject: {fileID: 9000811438157976930}
