@@ -14,6 +14,7 @@ public class LootPickUpV3 : MonoBehaviour
     public GameObject cutScene;
     private GameObject cSInstance;
     private CutSceneScripts script;
+    private Canvas canvas;
 
     [SerializeField] private UIManagerScriptV4 hud;
 
@@ -26,12 +27,13 @@ public class LootPickUpV3 : MonoBehaviour
     private void Start()
     {
         sprite = itemData.sprite;
+        canvas= GetComponentInChildren<Canvas>();
 
         if (sprite != null)
         {
             GameObject visual = new GameObject("Visual");
-            visual.transform.SetParent(transform);
-            visual.transform.localPosition = new Vector3(0 ,.5f ,0);
+            visual.transform.SetParent(canvas.transform);
+            visual.transform.localPosition = Vector3.zero;
             visual.transform.localScale = new Vector3(2 ,2 ,1);
 
             SpriteRenderer spriteRenderer = visual.AddComponent<SpriteRenderer>();

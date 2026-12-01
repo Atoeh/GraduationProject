@@ -51,7 +51,7 @@ public class TrashScript : MonoBehaviour
     public void Shake()
     {
         originalPosition = GetComponent<RectTransform>().anchoredPosition;
-        StartCoroutine(ShakeCoroutine());
+        //StartCoroutine(ShakeCoroutine());
     }
 
     private IEnumerator ShakeCoroutine()

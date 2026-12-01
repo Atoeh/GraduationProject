@@ -89,7 +89,8 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
             if (isOverTrashBag())
             {
-                gridManager.RemoveValue(item.data.value);
+                //commented out since it was a new item, menaning its value was never added in the first place?
+                //gridManager.RemoveValue(item.data.value);
 
                 InventoryManager.Instance.ClearHeldItem();
                 gridManager.ResetCellColors();

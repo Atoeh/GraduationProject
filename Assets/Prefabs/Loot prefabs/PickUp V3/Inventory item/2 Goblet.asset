@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: A bronze Goblet
   value: 15
-  sprite: {fileID: -2061562277, guid: 7d1f6f6dd89feca409f1ee6f70c2cf75, type: 3}
+  sprite: {fileID: 486246237, guid: 3d6ca4f9f6c39a34ab019d230fe1812d, type: 3}
   shapeRows:
   - 1
   - 1

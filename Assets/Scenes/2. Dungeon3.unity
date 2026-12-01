@@ -190,7 +190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: e13a6be9f4c1baa4188dc3da4a90459c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: e13a6be9f4c1baa4188dc3da4a90459c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -309,7 +309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: e13a6be9f4c1baa4188dc3da4a90459c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: e13a6be9f4c1baa4188dc3da4a90459c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -729,7 +729,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: ab27866f0a82be64ebd48e62974e066e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0099983215
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: ab27866f0a82be64ebd48e62974e066e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2122,6 +2122,7 @@ GameObject:
   - component: {fileID: 1940813773}
   - component: {fileID: 1940813772}
   - component: {fileID: 1940813771}
+  - component: {fileID: 1940813776}
   m_Layer: 0
   m_Name: Loot 1 (1)
   m_TagString: Interactable
@@ -2221,6 +2222,28 @@ Transform:
   - {fileID: 1400548759}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1940813776
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940813770}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c221809b74c55164f9db74d97d5a457c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &1946300252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2530,7 +2553,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: e13a6be9f4c1baa4188dc3da4a90459c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3148359845708901065, guid: e13a6be9f4c1baa4188dc3da4a90459c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2586,6 +2609,7 @@ GameObject:
   - component: {fileID: 2097961562}
   - component: {fileID: 2097961561}
   - component: {fileID: 2097961560}
+  - component: {fileID: 2097961565}
   m_Layer: 0
   m_Name: Loot 1 (2)
   m_TagString: Interactable
@@ -2685,6 +2709,28 @@ Transform:
   - {fileID: 1530258649}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2097961565
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097961559}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c221809b74c55164f9db74d97d5a457c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &79148062596277758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2799,6 +2845,7 @@ GameObject:
   - component: {fileID: 621863126897437810}
   - component: {fileID: 3202475548657667008}
   - component: {fileID: 3546727241997477144}
+  - component: {fileID: 7810324697794959044}
   m_Layer: 0
   m_Name: Loot 1
   m_TagString: Interactable
@@ -2995,6 +3042,28 @@ Transform:
   - {fileID: 4817096547998444668}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &7810324697794959044
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4162330598858513295}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c221809b74c55164f9db74d97d5a457c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

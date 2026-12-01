@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Coins
   value: 5
-  sprite: {fileID: 1306639780, guid: 7d1f6f6dd89feca409f1ee6f70c2cf75, type: 3}
+  sprite: {fileID: 838608287, guid: 3d6ca4f9f6c39a34ab019d230fe1812d, type: 3}
   shapeRows:
   - 1
   color: {r: 0.3018868, g: 0.19508722, b: 0.19508722, a: 1}
