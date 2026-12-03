@@ -20,3 +20,4 @@ MonoBehaviour:
   - 111
   - 100
   color: {r: 0, g: 1, b: 0.7935257, a: 1}
+  audioClip: {fileID: 8300000, guid: 6d226ad3a9b73d0489db13e652c11a88, type: 3}

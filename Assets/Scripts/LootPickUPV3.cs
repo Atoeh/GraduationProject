@@ -59,6 +59,7 @@ public class LootPickUpV3 : MonoBehaviour
     //Seperate functions so that a cutscene can trigger it aswell
     public void PickUpItem()
     {
+        //GameEvents.PickUpLoot(itemData);
         InventoryManager.Instance.PickupItem(itemData);
         Destroy(this.gameObject);
     }

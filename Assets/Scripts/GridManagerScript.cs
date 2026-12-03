@@ -292,7 +292,7 @@ public class GridManager : MonoBehaviour
 
     public void UpdateValueDisplay()
     {
-        valueText.text = totalValue.ToString();
+        //valueText.text = totalValue.ToString();
     }
 
     public void CkeckQuota()

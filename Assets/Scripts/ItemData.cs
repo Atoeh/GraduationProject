@@ -9,6 +9,9 @@ public class ItemData : ScriptableObject
     public string[] shapeRows; // e.g. ["11", "10"] for your 2x2 L shape
     public Color color  = Color.white;
 
+    public AudioClip pickUpClip;
+    public AudioClip placeClip;
+
     public bool[,] GetShape()
     {
         int rows = shapeRows.Length;

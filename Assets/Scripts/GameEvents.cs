@@ -10,8 +10,14 @@ public static class GameEvents
     public static event Action<float> OnChangeDarkness;
     public static event Action<float> OnQuotaSet;
 
-    public static event Action<float, GameObject> OnLootPickUp;
-    public static event Action OnDropLoot;
+    public static event Action<ItemData> OnPickUpLoot;
+    public static event Action<ItemData> OnPlaceLoot;
+    public static event Action<ItemData> OnRemoveLoot;
+    public static event Action<ItemData> OnDeleteLoot;
+
+
+
+    //public static event Action OnDropLoot;
     public static event Action OnNoLoot;
     public static event Action OnQuotaHit;
     public static event Action OnQuotaLost;
@@ -40,15 +46,30 @@ public static class GameEvents
         OnChangeDarkness?.Invoke(value);
     }
 
-    public static void LootPickUp(float value, GameObject image)
+    public static void PickUpLoot(ItemData itemData)
     {
-        OnLootPickUp?.Invoke(value, image);
+        OnPickUpLoot?.Invoke(itemData);
     }
 
-    public static void DropLoot()
+    public static void PlaceLoot(ItemData itemData)
     {
-        OnDropLoot?.Invoke();
+        OnPlaceLoot?.Invoke(itemData);
     }
+
+    public static void RemoveLoot(ItemData itemData)
+    {
+        OnRemoveLoot?.Invoke(itemData);
+    }
+
+    public static void DeleteLoot(ItemData itemData)
+    {
+        OnDeleteLoot?.Invoke(itemData);
+    }
+
+    //public static void DropLoot()
+    //{
+    //    OnDropLoot?.Invoke();
+    //}
 
     public static void NoLoot()
     {

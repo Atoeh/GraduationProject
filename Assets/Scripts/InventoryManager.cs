@@ -33,4 +33,6 @@ public class InventoryManager : MonoBehaviour
     {
         heldItem = null;
     }
+
+    //there should be something like an array that keeps taps on all the items that you have collected and which you threw away.
 }

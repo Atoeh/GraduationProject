@@ -289,8 +289,6 @@ GameObject:
   - component: {fileID: 3596847628618436681}
   - component: {fileID: 2972321845709486696}
   - component: {fileID: 2172037606425717604}
-  - component: {fileID: 2797918082078911459}
-  - component: {fileID: 5435488941745925670}
   m_Layer: 5
   m_Name: Slider
   m_TagString: Untagged
@@ -386,44 +384,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   uiManagerHolder: {fileID: 0}
   candleOn: 1
---- !u!114 &2797918082078911459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1583123484824099230}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 071cf4c9ff584f64399a9910042b29a6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  candleOn: 0
-  updateTime: 1
-  timeMax: 180
-  timeStart: 180
-  timerArray: []
-  timerIndex: 0
---- !u!114 &5435488941745925670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1583123484824099230}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef35809977dde3c4da419db50a81bc6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  timeLeft: 0
-  candleOn: 0
-  slider: {fileID: 2972321845709486696}
-  updateTime: 2
-  timerArray:
-  - 45
-  - 90
-  - 180
 --- !u!1 &2806864871439673016
 GameObject:
   m_ObjectHideFlags: 0
