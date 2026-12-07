@@ -18,5 +18,6 @@ MonoBehaviour:
   shapeRows:
   - 1
   - 1
-  color: {r: 1, g: 0, b: 0.18930054, a: 1}
-  audioClip: {fileID: 8300000, guid: 6d226ad3a9b73d0489db13e652c11a88, type: 3}
+  color: {r: 0.4156863, g: 0.74509805, b: 0.18823531, a: 1}
+  pickUpClip: {fileID: 0}
+  placeClip: {fileID: 0}

@@ -17,5 +17,6 @@ MonoBehaviour:
   sprite: {fileID: 838608287, guid: 3d6ca4f9f6c39a34ab019d230fe1812d, type: 3}
   shapeRows:
   - 1
-  color: {r: 0.3018868, g: 0.19508722, b: 0.19508722, a: 1}
-  audioClip: {fileID: 8300000, guid: 6d226ad3a9b73d0489db13e652c11a88, type: 3}
+  color: {r: 0.7960785, g: 0.8588236, b: 0.98823535, a: 1}
+  pickUpClip: {fileID: 0}
+  placeClip: {fileID: 0}

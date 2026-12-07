@@ -99,7 +99,7 @@ public class GameManager : MonoBehaviour
             GameEvents.QuotaLost();
         }
 
-        Debug.Log("collected vs quota: " + value + " / " + levelQuotas[quotaIndex]);
+        //Debug.Log("collected vs quota: " + value + " / " + levelQuotas[quotaIndex]);
     }
 
     public void TriggerGameOver()
@@ -131,19 +131,19 @@ public class GameManager : MonoBehaviour
 
     public void StartDungeoneering()
     {
-        Debug.Log("GameState: close intro and start with dungeoneering");
+        //Debug.Log("GameState: close intro and start with dungeoneering");
         if (TimerManager.Instance)
         {
             TimerManager.Instance.ResetTimer();
             TimerManager.Instance.ResumeTimer();
         }
-        else
-            Debug.Log("StartDungeoneering Not performed : missing TimerManager");
+        //else
+            //Debug.Log("StartDungeoneering Not performed : missing TimerManager");
     }
 
     public void StartInteraction(GameObject cutScene)
     {
-        Debug.Log("Gamestate: Start NPC interaction or other custscene");
+        //Debug.Log("Gamestate: Start NPC interaction or other custscene");
         TimerManager.Instance.PauseTimer();
 
         //Timer instance put on pause
@@ -153,7 +153,7 @@ public class GameManager : MonoBehaviour
 
     public void StopInteraction()
     {
-        Debug.Log("Gamestate: Start NPC interaction or other custscene");
+        //Debug.Log("Gamestate: Start NPC interaction or other custscene");
         TimerManager.Instance.ResumeTimer();
 
         //Timer instance resume

@@ -1,6 +1,9 @@
 using System.Collections;
+using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
+using UnityEngine.UI;
 
 public class RollCounterScript : MonoBehaviour
 {
@@ -8,23 +11,23 @@ public class RollCounterScript : MonoBehaviour
     [SerializeField] private Animator popUPAnimator;
     [SerializeField] private TMP_Text popUPText;
     [SerializeField] private float popUpTime = 0.5f;
-
-    private Color popUpColor;
-    private Color textColor;
+    [SerializeField] private AudioClip popUpClip;
+    [SerializeField] private Image popUpBackgrnd;
 
     [Header("- RollCounter variables -")]
     [SerializeField] private TMP_Text counterText;
     [SerializeField] private float rollTime = 1f;
     [SerializeField] private AudioClip tickClip;
     
-    private AudioSource audioSource;
-
     private float displayedValue;
     private float lastValue;
     private float currentValue;
     private float targetValue;
+
     private Coroutine rollRoutine;
     private WaitForSeconds popUPDelay;
+
+    private AudioSource audioSource;
 
     private void OnEnable()
     {
@@ -46,22 +49,41 @@ public class RollCounterScript : MonoBehaviour
 
     public void AddValue(ItemData data)
     {
+        //Debug.Log("RollCounter Addvalue = " + data.value);
+        ValuePopUp(data, true);
         SetTarget(targetValue + data.value);
-        ValuePopUp(data.value);
     }
 
     public void RemoveValue(ItemData data)
     {
+        //Debug.Log("RollCounter RemoveValue = " + data.value);
+        ValuePopUp(data, false);
         SetTarget(targetValue - data.value);
-        ValuePopUp(data.value * -1);
     }
 
-    private void ValuePopUp(float value)
+    private void ValuePopUp(ItemData data, bool isAdded)
     {
-        Debug.Log("Popup of the collected value");
-        //check if value is positif or negative
-        //set text to ValueAdded
-        //play animation of popup
+        if (!isAdded)
+        {
+            popUPText.text = "- " + data.value.ToString();
+            popUpBackgrnd.color = Color.darkRed;
+            popUPText.color = Color.white;
+        }
+        else
+        {
+            popUPText.text = "+ " + data.value.ToString();
+            popUpBackgrnd.color = data.color;
+            popUPText.color = Color.black;
+        }
+
+        //popUPAnimator.Play("PopUpAnimation", 4, 0f);
+        popUPAnimator.SetTrigger("PlayPopUp");
+
+        if (popUpClip != null)
+        {
+            audioSource.clip = popUpClip;
+            audioSource.Play();
+        }
     }
 
     private void SetTarget(float newTarget)
@@ -93,6 +115,7 @@ public class RollCounterScript : MonoBehaviour
             {
                 counterText.text = currentValue.ToString();
                 // audio straks eigen functie om te verkomen dat het gaat clippen enzo
+                audioSource.clip = tickClip;
                 audioSource.Play();
                 lastValue = currentValue;
             }

@@ -297,7 +297,7 @@ public class GridManager : MonoBehaviour
 
     public void CkeckQuota()
     {
-        Debug.Log("CeckQuota called");
+        //Debug.Log("CeckQuota called");
         GameManager.Instance.CompareQuota(totalValue);
     }
 }

@@ -146,6 +146,9 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        Debug.Log("StartDragging");
+        GameEvents.RemoveLoot(item.data);
+
         //isDragging = false;
         isDragging = true;
         gridManager.ClearItem(item);
