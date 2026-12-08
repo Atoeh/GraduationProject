@@ -104,10 +104,11 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
             if (gridManager.PlaceItem(item, gridPos.x, gridPos.y))
             {
                 GameEvents.PlaceLoot(item.data);
+                //gridManager.AddValue(item.data.value);
 
                 if (isNewItem)
                 {
-                    gridManager.AddValue(item.data.value);
+                    //gridManager.AddValue(item.data.value);
                     isNewItem = false;
                 }
 
@@ -146,8 +147,9 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        Debug.Log("StartDragging");
+        //Haal de UI counter naar beneden en haalt waarde in inventory system naar beneden moeten niet twee losse dingen zijn >:(
         GameEvents.RemoveLoot(item.data);
+        //gridManager.RemoveValue(item.data.value);
 
         //isDragging = false;
         isDragging = true;
@@ -208,9 +210,8 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         
         if (isOverTrashBag())
         {
-            GameEvents.RemoveLoot(item.data);
-            gridManager.RemoveValue(item.data.value);
-
+            //GameEvents.RemoveLoot(item.data);
+            //gridManager.RemoveValue(item.data.value);
 
             InventoryManager.Instance.ClearHeldItem();
 
@@ -233,12 +234,12 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
 
         if (gridManager.PlaceItem(item, gridPos.x, gridPos.y))
         {
-            GameEvents.PlaceLoot(item.data);
+            
             RectTransform gridParentRect = gridManager.gridParent.GetComponent<RectTransform>();
             float posX = gridParentRect.anchoredPosition.x + (item.gridX * (gridManager.cellSize + gridManager.cellSpacing));
             float posY = gridParentRect.anchoredPosition.y - (item.gridY * (gridManager.cellSize + gridManager.cellSpacing));
             rectTransform.anchoredPosition = new Vector2(posX, posY);
-            //Debug.Log("Placed");
+            Debug.Log("Placed");
         }
         else
         {
@@ -247,6 +248,8 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
             rectTransform.anchoredPosition = originalPosition;
             Debug.Log("Not placed");
         }
+
+        GameEvents.PlaceLoot(item.data);
         gridManager.ResetCellColors();
         Shake();
     }

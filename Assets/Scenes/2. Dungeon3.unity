@@ -367,7 +367,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 296968913}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1c50488fb5323b24c8e4bf5730ca7224, type: 3}
   m_Name: 
@@ -579,7 +579,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RollCounterScript
   popUPAnimator: {fileID: 42631550}
   popUPText: {fileID: 1773819577}
-  popUpTime: 0.5
+  popUpTime: 2
   popUpClip: {fileID: 0}
   popUpBackgrnd: {fileID: 857054153}
   counterText: {fileID: 1999526425}
@@ -830,7 +830,7 @@ Camera:
   m_GameObject: {fileID: 430908534}
   m_Enabled: 1
   serializedVersion: 2
-  m_ClearFlags: 1
+  m_ClearFlags: 4
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2

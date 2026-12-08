@@ -76,14 +76,14 @@ public class RollCounterScript : MonoBehaviour
             popUPText.color = Color.black;
         }
 
-        //popUPAnimator.Play("PopUpAnimation", 4, 0f);
+        Debug.Log("Start popup");
         popUPAnimator.SetTrigger("PlayPopUp");
 
-        if (popUpClip != null)
-        {
-            audioSource.clip = popUpClip;
-            audioSource.Play();
-        }
+        //if (popUpClip != null)
+        //{
+        //    audioSource.clip = popUpClip;
+        //    audioSource.Play();
+        //}
     }
 
     private void SetTarget(float newTarget)
@@ -100,10 +100,15 @@ public class RollCounterScript : MonoBehaviour
     private IEnumerator RollTo(float target)
     {
         //eerst wachten tot animatie over is
+        Debug.Log("Start delay");
         yield return popUPDelay;
+        Debug.Log("End Delay");
+
 
         float start = displayedValue;
         float timer = 0f;
+
+        displayedValue++;
 
         while (timer < rollTime)
         {

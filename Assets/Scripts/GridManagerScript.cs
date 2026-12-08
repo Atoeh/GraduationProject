@@ -24,6 +24,18 @@ public class GridManager : MonoBehaviour
     [Header("- Value Tracker -")]
     [SerializeField] private TMP_Text valueText;
 
+    private void OnEnable()
+    {
+        GameEvents.OnPlaceLoot += AddValue;
+        GameEvents.OnRemoveLoot += RemoveValue;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.OnPlaceLoot -= AddValue;
+        GameEvents.OnRemoveLoot -= RemoveValue;
+    }
+
     void Start()
     {
         GenerateGrid();
@@ -274,17 +286,17 @@ public class GridManager : MonoBehaviour
         }
     }
 
-    public void AddValue(float value)
+    public void AddValue(ItemData data)
     {
-        totalValue += value;
+        totalValue += data.value;
         Debug.Log("Total inventory value: " + totalValue);
         UpdateValueDisplay();
         CkeckQuota();
     }
 
-    public void RemoveValue(float value)
+    public void RemoveValue(ItemData data)
     {
-        totalValue -= value;
+        totalValue -= data.value;
         Debug.Log("Total inventory value: " + totalValue);
         UpdateValueDisplay();
         CkeckQuota();
