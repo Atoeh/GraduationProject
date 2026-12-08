@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class RollCounterScript : MonoBehaviour
 {
-     [Header("- Popup variables -")]
+    [Header("- Popup variables -")]
     [SerializeField] private Animator popUPAnimator;
     [SerializeField] private TMP_Text popUPText;
     [SerializeField] private float popUpTime = 0.5f;
@@ -16,9 +16,18 @@ public class RollCounterScript : MonoBehaviour
 
     [Header("- RollCounter variables -")]
     [SerializeField] private TMP_Text counterText;
+    [SerializeField] private float secondsPerUnit = 0.02f;
+    [SerializeField] private float minRollTime = 0.3f;
+    [SerializeField] private float maxRollTime = 2.3f;
     [SerializeField] private float rollTime = 1f;
-    [SerializeField] private AudioClip tickClip;
     
+    //clicks in rollcounter
+    [SerializeField] private AudioClip tickClip;
+    [SerializeField] private float minClickInterval = 0.05f;
+    
+    private float lastClickTime;
+
+    //counter math variables
     private float displayedValue;
     private float lastValue;
     private float currentValue;
@@ -78,16 +87,11 @@ public class RollCounterScript : MonoBehaviour
 
         Debug.Log("Start popup");
         popUPAnimator.SetTrigger("PlayPopUp");
-
-        //if (popUpClip != null)
-        //{
-        //    audioSource.clip = popUpClip;
-        //    audioSource.Play();
-        //}
     }
 
     private void SetTarget(float newTarget)
     {
+        
         targetValue = newTarget;
 
         // check if rollroutine is already running, if so stop it and start from Displayedvalue
@@ -100,37 +104,42 @@ public class RollCounterScript : MonoBehaviour
     private IEnumerator RollTo(float target)
     {
         //eerst wachten tot animatie over is
-        Debug.Log("Start delay");
         yield return popUPDelay;
-        Debug.Log("End Delay");
-
 
         float start = displayedValue;
+        float distance = Mathf.Abs(target - start);
+        float duration = Mathf.Clamp(distance * secondsPerUnit, minRollTime, maxRollTime);
+
+        int lastShown = Mathf.RoundToInt(start);
         float timer = 0f;
 
         displayedValue++;
 
-        while (timer < rollTime)
+        while (timer < duration)
         {
             timer += Time.deltaTime;
-            displayedValue = Mathf.Lerp(start, target, timer / rollTime);
-            currentValue = Mathf.RoundToInt(displayedValue);
+            displayedValue = Mathf.Lerp(start, target, timer / duration);
 
-            if (currentValue > lastValue)
+            int shown = Mathf.RoundToInt(displayedValue);
+            if (shown != lastShown)
             {
-                counterText.text = currentValue.ToString();
-                // audio straks eigen functie om te verkomen dat het gaat clippen enzo
-                audioSource.clip = tickClip;
-                audioSource.Play();
-                lastValue = currentValue;
+                lastShown = shown;
+                counterText.text = shown.ToString();
+                PlayClick();
             }
-
             yield return null;  
         }
 
-        lastValue = 0;
         displayedValue = target;
         counterText.text = Mathf.RoundToInt(target).ToString();
         rollRoutine = null;
+    }
+
+    private void PlayClick()
+    {
+        if (Time.time - lastClickTime < minClickInterval) return;
+
+        lastClickTime = Time.time;
+        audioSource.PlayOneShot(tickClip);
     }
 }

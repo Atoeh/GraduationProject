@@ -579,12 +579,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RollCounterScript
   popUPAnimator: {fileID: 42631550}
   popUPText: {fileID: 1773819577}
-  popUpTime: 2
+  popUpTime: 1.3
   popUpClip: {fileID: 0}
   popUpBackgrnd: {fileID: 857054153}
   counterText: {fileID: 1999526425}
+  secondsPerUnit: 0.02
+  minRollTime: 0.3
+  maxRollTime: 2.3
   rollTime: 1
   tickClip: {fileID: 8300000, guid: 5e5a1d360f23b384b991f3fbde2b9632, type: 3}
+  minClickInterval: 0.05
 --- !u!82 &343626536
 AudioSource:
   m_ObjectHideFlags: 0
