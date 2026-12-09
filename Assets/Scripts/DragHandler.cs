@@ -92,10 +92,12 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
                 //commented out since it was a new item, menaning its value was never added in the first place?
                 //gridManager.RemoveValue(item.data.value);
 
+                GameEvents.DeleteLoot(item.data);
+
                 InventoryManager.Instance.ClearHeldItem();
                 gridManager.ResetCellColors();
                 trash.ResetHighlight();
-                trash.PlaySound();
+                //trash.PlaySound();
                 trash.Shake();
                 Destroy(gameObject);
                 return;

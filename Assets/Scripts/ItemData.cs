@@ -3,12 +3,17 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Inventory/Item")]
 public class ItemData : ScriptableObject
 {
+    [Header("primary Variables")]
     public string itemName;
     public float value;
     public Sprite sprite;
     public string[] shapeRows; // e.g. ["11", "10"] for your 2x2 L shape
-    public Color color  = Color.white;
 
+
+    [Header("Gamefeel variables")]
+    public Color color  = Color.white;
+    public GameObject pickUpParticle;
+    public GameObject destroyParticle;
     public AudioClip pickUpClip;
     public AudioClip placeClip;
 
