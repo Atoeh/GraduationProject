@@ -19,4 +19,7 @@ MonoBehaviour:
   - 1
   - 1
   color: {r: 1, g: 1, b: 1, a: 1}
-  audioClip: {fileID: 8300000, guid: 6d226ad3a9b73d0489db13e652c11a88, type: 3}
+  pickUpParticle: {fileID: 8436193153366535418, guid: 8303a04ec103eec41b1178d248d9fe9a, type: 3}
+  destroyParticle: {fileID: 5208518588414858181, guid: 835db4c409674434cb7a48f59a501153, type: 3}
+  pickUpClip: {fileID: 0}
+  placeClip: {fileID: 0}

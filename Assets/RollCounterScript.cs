@@ -77,6 +77,7 @@ public class RollCounterScript : MonoBehaviour
             popUPText.text = "- " + data.value.ToString();
             popUpBackgrnd.color = Color.darkRed;
             popUPText.color = Color.white;
+            audioSource.PlayOneShot(data.placeClip);
         }
         else
         {
