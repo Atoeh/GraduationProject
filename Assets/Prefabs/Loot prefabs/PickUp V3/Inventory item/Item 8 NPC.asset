@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b02c40ff0c8de46418bbf7b79c530bc8, type: 3}
   m_Name: Item 8 NPC
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: 8
+  itemName: NPC
   value: 0
   sprite: {fileID: 21300000, guid: 9f942cfae6dc9d941bc94e9ab60e0f60, type: 3}
   shapeRows:
@@ -20,4 +20,7 @@ MonoBehaviour:
   - 1111111
   - 1111111
   color: {r: 0, g: 0, b: 0, a: 1}
-  audioClip: {fileID: 8300000, guid: 6d226ad3a9b73d0489db13e652c11a88, type: 3}
+  pickUpParticle: {fileID: 0}
+  destroyParticle: {fileID: 0}
+  pickUpClip: {fileID: 0}
+  placeClip: {fileID: 0}

@@ -30,58 +30,70 @@ public class ParticleManagerUI : MonoBehaviour
 
     private void SpawnPickUPParticle(ItemData data)
     {
-        Debug.Log("Spawn pickup bullshit");
-        AudioSource audioSource = GetComponent<AudioSource>();
-        audioSource.PlayOneShot(data.pickUpClip);
+        if (data.itemName != "NPC")
+        {
+            Debug.Log("Spawn pickup bullshit");
+            AudioSource audioSource = GetComponent<AudioSource>();
+            audioSource.PlayOneShot(data.pickUpClip);
 
-        if (particle == null)
-            DestroyParticle();
+            if (particle == null)
+                DestroyParticle();
 
-        particlePrefab = data.pickUpParticle;
-        Vector2 mousePosition = Input.mousePosition;
-        particle = Instantiate(particlePrefab, mousePosition , Quaternion.identity, transform);
+            particlePrefab = data.pickUpParticle;
+            Vector2 mousePosition = Input.mousePosition;
+            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+        }
     }
 
     private void SpawnPlaceParticle(ItemData data)
     {
-        Debug.Log("Spawn place bullshit");
-        AudioSource audioSource = GetComponent<AudioSource>();
-        audioSource.PlayOneShot(data.placeClip);
+        if (data.itemName != "NPC")
+        {
+            Debug.Log("Spawn place bullshit");
+            AudioSource audioSource = GetComponent<AudioSource>();
+            audioSource.PlayOneShot(data.placeClip);
 
-        if (particle == null)
-            DestroyParticle();
+            if (particle == null)
+                DestroyParticle();
 
-        particlePrefab = selectParticle;
-        Vector2 mousePosition = Input.mousePosition;
-        particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            particlePrefab = selectParticle;
+            Vector2 mousePosition = Input.mousePosition;
+            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+        }
     }
 
     private void SpawnSelectParticle(ItemData data)
     {
-        Debug.Log("Spawn select bullshit");
-        AudioSource audioSource = GetComponent<AudioSource>();
-        audioSource.PlayOneShot(selectClip);
+        if (data.itemName != "NPC")
+        {
+            Debug.Log("Spawn select bullshit");
+            AudioSource audioSource = GetComponent<AudioSource>();
+            audioSource.PlayOneShot(selectClip);
 
-        if (particle == null)
-            DestroyParticle();
+            if (particle == null)
+                DestroyParticle();
 
-        particlePrefab = selectParticle;
-        Vector2 mousePosition = Input.mousePosition;
-        particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            particlePrefab = selectParticle;
+            Vector2 mousePosition = Input.mousePosition;
+            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+        }
     }
 
     private void SpawnDeleteParticle(ItemData data)
     {
-        Debug.Log("Destroy");
-        AudioSource audioSource = GetComponent<AudioSource>();
-        audioSource.PlayOneShot(destroyClip);
+        if (data.itemName != "NPC")
+        {
+            Debug.Log("Destroy");
+            AudioSource audioSource = GetComponent<AudioSource>();
+            audioSource.PlayOneShot(destroyClip);
 
-        if (particle == null)
-            DestroyParticle();
+            if (particle == null)
+                DestroyParticle();
 
-        particlePrefab = data.destroyParticle;
-        Vector2 mousePosition = Input.mousePosition;
-        particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            particlePrefab = data.destroyParticle;
+            Vector2 mousePosition = Input.mousePosition;
+            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+        }
     }
 
     private void DestroyParticle()
