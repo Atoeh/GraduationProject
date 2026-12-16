@@ -150,7 +150,7 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
     public void OnBeginDrag(PointerEventData eventData)
     {
         //Haal de UI counter naar beneden en haalt waarde in inventory system naar beneden moeten niet twee losse dingen zijn >:(
-        GameEvents.RemoveLoot(item.data);
+        GameEvents.SelectLoot(item.data);
         //gridManager.RemoveValue(item.data.value);
 
         //isDragging = false;
@@ -214,12 +214,13 @@ public class DragHandler : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndD
         {
             //GameEvents.RemoveLoot(item.data);
             //gridManager.RemoveValue(item.data.value);
+            GameEvents.DeleteLoot(item.data);
 
             InventoryManager.Instance.ClearHeldItem();
 
             gridManager.ResetCellColors();
             trash.ResetHighlight();
-            trash.PlaySound();
+            //trash.PlaySound();
             trash.Shake();
             Destroy(gameObject);
             return;

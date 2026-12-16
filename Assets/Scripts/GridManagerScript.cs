@@ -27,13 +27,13 @@ public class GridManager : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.OnPlaceLoot += AddValue;
-        GameEvents.OnRemoveLoot += RemoveValue;
+        GameEvents.OnSelectLoot += RemoveValue;
     }
 
     private void OnDisable()
     {
         GameEvents.OnPlaceLoot -= AddValue;
-        GameEvents.OnRemoveLoot -= RemoveValue;
+        GameEvents.OnSelectLoot -= RemoveValue;
     }
 
     void Start()

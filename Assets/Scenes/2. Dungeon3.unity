@@ -470,6 +470,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98bbc778a15b78145acca040037f660f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  selectClip: {fileID: 8300000, guid: c23b83557558e5d43a96f6aeaccf01cd, type: 3}
+  selectParticle: {fileID: 1392805394710423687, guid: e60fee88b7a5c2b409c90fdef7ea3793, type: 3}
+  destroyClip: {fileID: 8300000, guid: 0b216149a11eb224e82074975856d703, type: 3}
 --- !u!82 &194388756
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1893,6 +1896,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3890133922583150861, guid: 64f5077ac1a588346b880ee279c84a9c, type: 3}
+      propertyPath: duration
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3890133922583150861, guid: 64f5077ac1a588346b880ee279c84a9c, type: 3}
+      propertyPath: trashSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0b216149a11eb224e82074975856d703, type: 3}
     - target: {fileID: 6049628572461160470, guid: 64f5077ac1a588346b880ee279c84a9c, type: 3}
       propertyPath: m_Name
       value: 3. InventorySystem UI

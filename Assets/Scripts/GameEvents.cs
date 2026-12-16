@@ -12,7 +12,7 @@ public static class GameEvents
 
     public static event Action<ItemData> OnPickUpLoot;
     public static event Action<ItemData> OnPlaceLoot;
-    public static event Action<ItemData> OnRemoveLoot;
+    public static event Action<ItemData> OnSelectLoot;
     public static event Action<ItemData> OnDeleteLoot;
 
 
@@ -56,9 +56,9 @@ public static class GameEvents
         OnPlaceLoot?.Invoke(itemData);
     }
 
-    public static void RemoveLoot(ItemData itemData)
+    public static void SelectLoot(ItemData itemData)
     {
-        OnRemoveLoot?.Invoke(itemData);
+        OnSelectLoot?.Invoke(itemData);
     }
 
     public static void DeleteLoot(ItemData itemData)

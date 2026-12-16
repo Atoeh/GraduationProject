@@ -20,5 +20,5 @@ MonoBehaviour:
   color: {r: 0.7960785, g: 0.8588236, b: 0.98823535, a: 1}
   pickUpParticle: {fileID: 8436193153366535418, guid: b08d84311f9a41b42ad715c1f7ffe3c6, type: 3}
   destroyParticle: {fileID: 5208518588414858181, guid: 6182d4c62e45ce84a82736d19ae45e88, type: 3}
-  pickUpClip: {fileID: 8300000, guid: 43d71da01dbfbb240bd644cbfe5e4db6, type: 3}
-  placeClip: {fileID: 8300000, guid: 8c8461c46cde99f4381d2b28fb7eb078, type: 3}
+  pickUpClip: {fileID: 8300000, guid: ca7d3c82e7425ba48976d5602a16d5fc, type: 3}
+  placeClip: {fileID: 8300000, guid: 654a8d97996cd384fb1112d7b16694aa, type: 3}

@@ -2,29 +2,35 @@ using UnityEngine;
 
 public class ParticleManagerUI : MonoBehaviour
 {
-    //[SerializeField] private AudioClip[] placeClipArray;
-    
     private GameObject particlePrefab;
     private GameObject particle;
 
+    [Header("Select variables")]
+    [SerializeField] private AudioClip selectClip;
+    [SerializeField] private GameObject selectParticle;
+
+    [Header("Destroy variables")]
+    [SerializeField] private AudioClip destroyClip;
  
     private void OnEnable()
     {
         GameEvents.OnPickUpLoot += SpawnPickUPParticle;
         GameEvents.OnPlaceLoot += SpawnPlaceParticle;
+        GameEvents.OnSelectLoot += SpawnSelectParticle;
         GameEvents.OnDeleteLoot += SpawnDeleteParticle;
     }
 
     private void OnDisable()
     {
         GameEvents.OnPickUpLoot += SpawnPickUPParticle;
-        GameEvents.OnPlaceLoot += SpawnPlaceParticle;
+        GameEvents.OnPlaceLoot += SpawnPlaceParticle; 
+        GameEvents.OnSelectLoot += SpawnSelectParticle;
         GameEvents.OnDeleteLoot += SpawnDeleteParticle;
     }
 
     private void SpawnPickUPParticle(ItemData data)
     {
-        Debug.Log("Spawn bullshit");
+        Debug.Log("Spawn pickup bullshit");
         AudioSource audioSource = GetComponent<AudioSource>();
         audioSource.PlayOneShot(data.pickUpClip);
 
@@ -38,20 +44,38 @@ public class ParticleManagerUI : MonoBehaviour
 
     private void SpawnPlaceParticle(ItemData data)
     {
-        Debug.Log("Spawn bullshit");
+        Debug.Log("Spawn place bullshit");
         AudioSource audioSource = GetComponent<AudioSource>();
-        audioSource.PlayOneShot(data.pickUpClip);
+        audioSource.PlayOneShot(data.placeClip);
 
         if (particle == null)
             DestroyParticle();
 
-        particlePrefab = data.pickUpParticle;
+        particlePrefab = selectParticle;
+        Vector2 mousePosition = Input.mousePosition;
+        particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+    }
+
+    private void SpawnSelectParticle(ItemData data)
+    {
+        Debug.Log("Spawn select bullshit");
+        AudioSource audioSource = GetComponent<AudioSource>();
+        audioSource.PlayOneShot(selectClip);
+
+        if (particle == null)
+            DestroyParticle();
+
+        particlePrefab = selectParticle;
         Vector2 mousePosition = Input.mousePosition;
         particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
     }
 
     private void SpawnDeleteParticle(ItemData data)
     {
+        Debug.Log("Destroy");
+        AudioSource audioSource = GetComponent<AudioSource>();
+        audioSource.PlayOneShot(destroyClip);
+
         if (particle == null)
             DestroyParticle();
 

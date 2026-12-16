@@ -9,7 +9,6 @@ public class ItemData : ScriptableObject
     public Sprite sprite;
     public string[] shapeRows; // e.g. ["11", "10"] for your 2x2 L shape
 
-
     [Header("Gamefeel variables")]
     public Color color  = Color.white;
     public GameObject pickUpParticle;
@@ -19,6 +18,7 @@ public class ItemData : ScriptableObject
 
     public bool[,] GetShape()
     {
+
         int rows = shapeRows.Length;
         int cols = shapeRows[0].Length;
         bool[,] shape = new bool[rows, cols];

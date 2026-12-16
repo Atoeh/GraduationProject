@@ -41,13 +41,13 @@ public class RollCounterScript : MonoBehaviour
     private void OnEnable()
     {
         GameEvents.OnPlaceLoot += AddValue;
-        GameEvents.OnRemoveLoot += RemoveValue;
+        GameEvents.OnSelectLoot += RemoveValue;
     }
 
     private void OnDisable()
     {
         GameEvents.OnPlaceLoot -= AddValue;
-        GameEvents.OnRemoveLoot -= RemoveValue;
+        GameEvents.OnSelectLoot -= RemoveValue;
     }
 
     void Awake()

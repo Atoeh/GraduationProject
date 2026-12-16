@@ -43,15 +43,15 @@ public class TrashScript : MonoBehaviour
     //     ResetHighlight();
     // }
 
-    public void PlaySound()
-    {
-        audioSource.PlayOneShot(trashSound);
-    }
+    //public void PlaySound()
+    //{
+    //    audioSource.PlayOneShot(trashSound);
+    //}
 
     public void Shake()
     {
         originalPosition = GetComponent<RectTransform>().anchoredPosition;
-        //StartCoroutine(ShakeCoroutine());
+        StartCoroutine(ShakeCoroutine());
     }
 
     private IEnumerator ShakeCoroutine()
