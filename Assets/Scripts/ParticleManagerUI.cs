@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class ParticleManagerUI : MonoBehaviour
 {
-    private GameObject particlePrefab;
+    private AudioSource audioSource;
+    //private GameObject particlePrefab;
     private GameObject particle;
 
     [Header("Place variables")]
@@ -31,20 +32,18 @@ public class ParticleManagerUI : MonoBehaviour
         GameEvents.OnDeleteLoot += SpawnDeleteParticle;
     }
 
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
     private void SpawnPickUPParticle(ItemData data)
     {
         if (data.itemName != "NPC")
         {
             Debug.Log("Spawn pickup bullshit");
-            AudioSource audioSource = GetComponent<AudioSource>();
             audioSource.PlayOneShot(data.pickUpClip);
-
-            if (particle == null)
-                DestroyParticle();
-
-            particlePrefab = data.pickUpParticle;
-            Vector2 mousePosition = Input.mousePosition;
-            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            SpawnParticle(data.pickUpParticle);
         }
     }
 
@@ -53,15 +52,9 @@ public class ParticleManagerUI : MonoBehaviour
         if (data.itemName != "NPC")
         {
             Debug.Log("Spawn place bullshit");
-            AudioSource audioSource = GetComponent<AudioSource>();
             audioSource.PlayOneShot(data.placeClip);
-
-            if (particle == null)
-                DestroyParticle();
-
-            particlePrefab = placeParticle;
-            Vector2 mousePosition = Input.mousePosition;
-            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            Debug.Log(data.placeClip.name);
+            SpawnParticle(placeParticle);
         }
     }
 
@@ -70,15 +63,9 @@ public class ParticleManagerUI : MonoBehaviour
         if (data.itemName != "NPC")
         {
             Debug.Log("Spawn select bullshit");
-            AudioSource audioSource = GetComponent<AudioSource>();
             audioSource.PlayOneShot(selectClip);
-
-            if (particle == null)
-                DestroyParticle();
-
-            particlePrefab = selectParticle;
-            Vector2 mousePosition = Input.mousePosition;
-            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            Debug.Log(selectClip.name);
+            SpawnParticle(selectParticle);
         }
     }
 
@@ -87,21 +74,14 @@ public class ParticleManagerUI : MonoBehaviour
         if (data.itemName != "NPC")
         {
             Debug.Log("Destroy");
-            AudioSource audioSource = GetComponent<AudioSource>();
             audioSource.PlayOneShot(destroyClip);
-
-            if (particle == null)
-                DestroyParticle();
-
-            particlePrefab = data.destroyParticle;
-            Vector2 mousePosition = Input.mousePosition;
-            particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
+            SpawnParticle(data.destroyParticle);
         }
     }
 
-    private void DestroyParticle()
+    private void SpawnParticle(GameObject particleObject)
     {
-        Destroy(particle);
+        Vector2 mousePosition = Input.mousePosition;
+        particle = Instantiate(particleObject, mousePosition, Quaternion.identity, transform);
     }
-
 }

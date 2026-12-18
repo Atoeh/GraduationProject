@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
@@ -10,6 +11,7 @@ public class RollCounterScript : MonoBehaviour
     [Header("- Popup variables -")]
     [SerializeField] private Animator popUPAnimator;
     [SerializeField] private TMP_Text popUPText;
+    [SerializeField] private float particleTime = 0.3f;
     [SerializeField] private float popUpTime = 0.5f;
     [SerializeField] private AudioClip popUpClip;
     [SerializeField] private Image popUpBackgrnd;
@@ -34,6 +36,8 @@ public class RollCounterScript : MonoBehaviour
     private float targetValue;
 
     private Coroutine rollRoutine;
+    private Coroutine popUpRoutine;
+    private WaitForSeconds particleDelay;
     private WaitForSeconds popUPDelay;
 
     private AudioSource audioSource;
@@ -53,41 +57,30 @@ public class RollCounterScript : MonoBehaviour
     void Awake()
     {
         popUPDelay = new WaitForSeconds(popUpTime);
+        particleDelay = new WaitForSeconds(particleTime);
         audioSource = GetComponent<AudioSource>();
     }
 
     public void AddValue(ItemData data)
     {
         //Debug.Log("RollCounter Addvalue = " + data.value);
-        ValuePopUp(data, true);
+        //ValuePopUp(data, true);
+        if (popUpRoutine != null)
+            StopCoroutine(popUpRoutine);
+
+        popUpRoutine = StartCoroutine(PopUP(data, true));
         SetTarget(targetValue + data.value);
     }
 
     public void RemoveValue(ItemData data)
     {
         //Debug.Log("RollCounter RemoveValue = " + data.value);
-        ValuePopUp(data, false);
+        //ValuePopUp(data, false);
+        if (popUpRoutine != null)
+            StopCoroutine(popUpRoutine);
+
+        popUpRoutine = StartCoroutine(PopUP(data, false));
         SetTarget(targetValue - data.value);
-    }
-
-    private void ValuePopUp(ItemData data, bool isAdded)
-    {
-        if (!isAdded)
-        {
-            popUPText.text = "- " + data.value.ToString();
-            popUpBackgrnd.color = Color.darkRed;
-            popUPText.color = Color.white;
-            audioSource.PlayOneShot(data.placeClip);
-        }
-        else
-        {
-            popUPText.text = "+ " + data.value.ToString();
-            popUpBackgrnd.color = data.color;
-            popUPText.color = Color.black;
-        }
-
-        Debug.Log("Start popup");
-        popUPAnimator.SetTrigger("PlayPopUp");
     }
 
     private void SetTarget(float newTarget)
@@ -101,9 +94,33 @@ public class RollCounterScript : MonoBehaviour
 
         rollRoutine = StartCoroutine(RollTo(targetValue));
     }
-   
+
+    private IEnumerator PopUP(ItemData data, bool isAdded)
+    {
+        if (!isAdded)
+        {
+            popUPText.text = "- " + data.value.ToString();
+            popUpBackgrnd.color = Color.darkRed;
+            popUPText.color = Color.white;
+        }
+        else
+        {
+            yield return particleDelay;
+
+            popUPText.text = "+ " + data.value.ToString();
+            popUpBackgrnd.color = data.color;
+            popUPText.color = Color.black;
+        }
+
+        Debug.Log("Start popup");
+        popUPAnimator.SetTrigger("PlayPopUp");
+    }
+
     private IEnumerator RollTo(float target)
     {
+        if (target > displayedValue)
+            yield return particleDelay;
+
         //eerst wachten tot animatie over is
         yield return popUPDelay;
 

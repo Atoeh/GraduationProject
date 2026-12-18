@@ -7,8 +7,8 @@ public class TrashScript : MonoBehaviour
     private Image image;
     private Color originalColor;
 
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip trashSound;
+    //[SerializeField] private AudioSource audioSource;
+    //[SerializeField] private AudioClip trashSound;
 
     [SerializeField] private float duration = 0.05f;
     [SerializeField] private float strength = 6f;

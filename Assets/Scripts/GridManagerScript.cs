@@ -289,7 +289,7 @@ public class GridManager : MonoBehaviour
     public void AddValue(ItemData data)
     {
         totalValue += data.value;
-        Debug.Log("Total inventory value: " + totalValue);
+        //Debug.Log("Total inventory value: " + totalValue);
         UpdateValueDisplay();
         CkeckQuota();
     }
@@ -297,7 +297,7 @@ public class GridManager : MonoBehaviour
     public void RemoveValue(ItemData data)
     {
         totalValue -= data.value;
-        Debug.Log("Total inventory value: " + totalValue);
+        //Debug.Log("Total inventory value: " + totalValue);
         UpdateValueDisplay();
         CkeckQuota();
     }
