@@ -5,6 +5,9 @@ public class ParticleManagerUI : MonoBehaviour
     private GameObject particlePrefab;
     private GameObject particle;
 
+    [Header("Place variables")]
+    [SerializeField] private GameObject placeParticle;
+
     [Header("Select variables")]
     [SerializeField] private AudioClip selectClip;
     [SerializeField] private GameObject selectParticle;
@@ -56,7 +59,7 @@ public class ParticleManagerUI : MonoBehaviour
             if (particle == null)
                 DestroyParticle();
 
-            particlePrefab = selectParticle;
+            particlePrefab = placeParticle;
             Vector2 mousePosition = Input.mousePosition;
             particle = Instantiate(particlePrefab, mousePosition, Quaternion.identity, transform);
         }
