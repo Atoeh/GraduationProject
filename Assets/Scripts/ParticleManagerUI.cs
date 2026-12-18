@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ParticleManagerUI : MonoBehaviour
 {
-    private AudioSource audioSource;
+    [SerializeField ]private AudioSource audioSource;
     //private GameObject particlePrefab;
     private GameObject particle;
 
@@ -32,15 +32,13 @@ public class ParticleManagerUI : MonoBehaviour
         GameEvents.OnDeleteLoot += SpawnDeleteParticle;
     }
 
-    private void Start()
-    {
-        audioSource = GetComponent<AudioSource>();
-    }
-
     private void SpawnPickUPParticle(ItemData data)
     {
         if (data.itemName != "NPC")
         {
+            if (audioSource == null)
+                audioSource = GetComponent<AudioSource>();
+
             Debug.Log("Spawn pickup bullshit");
             audioSource.PlayOneShot(data.pickUpClip);
             SpawnParticle(data.pickUpParticle);
