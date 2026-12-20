@@ -26,10 +26,10 @@ public class ParticleManagerUI : MonoBehaviour
 
     private void OnDisable()
     {
-        GameEvents.OnPickUpLoot += SpawnPickUPParticle;
-        GameEvents.OnPlaceLoot += SpawnPlaceParticle; 
-        GameEvents.OnSelectLoot += SpawnSelectParticle;
-        GameEvents.OnDeleteLoot += SpawnDeleteParticle;
+        GameEvents.OnPickUpLoot -= SpawnPickUPParticle;
+        GameEvents.OnPlaceLoot -= SpawnPlaceParticle; 
+        GameEvents.OnSelectLoot -= SpawnSelectParticle;
+        GameEvents.OnDeleteLoot -= SpawnDeleteParticle;
     }
 
     private void SpawnPickUPParticle(ItemData data)
@@ -39,7 +39,7 @@ public class ParticleManagerUI : MonoBehaviour
             if (audioSource == null)
                 audioSource = GetComponent<AudioSource>();
 
-            Debug.Log("Spawn pickup bullshit");
+            //Debug.Log("Spawn pickup bullshit");
             audioSource.PlayOneShot(data.pickUpClip);
             SpawnParticle(data.pickUpParticle);
         }
@@ -49,9 +49,9 @@ public class ParticleManagerUI : MonoBehaviour
     {
         if (data.itemName != "NPC")
         {
-            Debug.Log("Spawn place bullshit");
+            //Debug.Log("Spawn place bullshit");
             audioSource.PlayOneShot(data.placeClip);
-            Debug.Log(data.placeClip.name);
+            //Debug.Log(data.placeClip.name);
             SpawnParticle(placeParticle);
         }
     }
@@ -60,9 +60,9 @@ public class ParticleManagerUI : MonoBehaviour
     {
         if (data.itemName != "NPC")
         {
-            Debug.Log("Spawn select bullshit");
+            //Debug.Log("Spawn select bullshit");
             audioSource.PlayOneShot(selectClip);
-            Debug.Log(selectClip.name);
+            //Debug.Log(selectClip.name);
             SpawnParticle(selectParticle);
         }
     }
@@ -71,7 +71,7 @@ public class ParticleManagerUI : MonoBehaviour
     {
         if (data.itemName != "NPC")
         {
-            Debug.Log("Destroy");
+            //Debug.Log("Destroy");
             audioSource.PlayOneShot(destroyClip);
             SpawnParticle(data.destroyParticle);
         }
