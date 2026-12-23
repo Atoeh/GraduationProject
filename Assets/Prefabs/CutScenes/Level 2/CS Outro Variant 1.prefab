@@ -1804,6 +1804,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 73502145906072487, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -66217606, guid: b362c869a8205fd4b97b3131b5ba51ef, type: 3}
     - target: {fileID: 2175886500164265876, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       propertyPath: m_text
       value: "You reached the Merchants Den. \r\nYou dump the contents of your backpack
@@ -1811,7 +1815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2258748061520653932, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4123993185221868796, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       propertyPath: m_text
@@ -1925,6 +1929,10 @@ PrefabInstance:
       propertyPath: 'storyBoard.Array.data[3]'
       value: 
       objectReference: {fileID: 4230430794358350668}
+    - target: {fileID: 7924486046874800135, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8164698092817162044, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       propertyPath: m_text
       value: "But still no one seems to really notice you. \u201CThis must not be

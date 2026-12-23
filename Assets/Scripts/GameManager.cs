@@ -53,7 +53,7 @@ public class GameManager : MonoBehaviour
 
     private void OnDisable()
     {
-        GameEvents.OnTimerPause += PauseGame;
+        GameEvents.OnTimerPause -= PauseGame;
         GameEvents.OnTimerRanOut -= TriggerGameOver;
         GameEvents.OnLeaveGame -= RestartGame;
     }

@@ -1054,7 +1054,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -29976047, guid: b362c869a8205fd4b97b3131b5ba51ef, type: 3}
+  m_Sprite: {fileID: -19302457, guid: b362c869a8205fd4b97b3131b5ba51ef, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1773,7 +1773,7 @@ PrefabInstance:
     - target: {fileID: 73502145906072487, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -29976047, guid: b362c869a8205fd4b97b3131b5ba51ef, type: 3}
+      objectReference: {fileID: 1903334711, guid: dba3234c3e517e648bc44e1776d96090, type: 3}
     - target: {fileID: 2175886500164265876, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       propertyPath: m_text
       value: "You reached the Merchants Den. \r\nYou dump the contents of your backpack
