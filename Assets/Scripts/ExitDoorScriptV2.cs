@@ -79,6 +79,7 @@ public class ExitDoorScriptV2 : MonoBehaviour
                 if (pickedUpNPC)
                 {
                     Debug.Log("Entered Door + NPC = GoodEnding");
+                    TimerManager.Instance.PauseTimer();
                     PlayCutscene();
                 }
                 else

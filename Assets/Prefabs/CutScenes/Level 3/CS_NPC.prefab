@@ -204,6 +204,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5661681207649742101, guid: fc26222116d235d41a2660ca46d8d051, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7256572678579884616}
     - targetCorrespondingSourceObject: {fileID: 2219829527617650508, guid: fc26222116d235d41a2660ca46d8d051, type: 3}
       insertIndex: -1
       addedObject: {fileID: 232233601741307159}
@@ -255,6 +258,27 @@ MonoBehaviour:
   isSmallerThanValue: 1
   value: 1
   button: {fileID: 7445016535766532272}
+--- !u!1 &6756595127715030257 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5661681207649742101, guid: fc26222116d235d41a2660ca46d8d051, type: 3}
+  m_PrefabInstance: {fileID: 1393418197337721316}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7256572678579884616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6756595127715030257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da461b3bafff3044482753f1692ada5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypeWriterEffect
+  interpunctionDelay: 0.1
+  quickSkip: 0
+  skipSpeedup: 5
+  sendDoneDelay: 0.25
 --- !u!114 &7445016535766532272 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8359922737168730452, guid: fc26222116d235d41a2660ca46d8d051, type: 3}

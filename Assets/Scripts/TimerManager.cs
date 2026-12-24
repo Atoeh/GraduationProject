@@ -60,6 +60,7 @@ public class TimerManager : MonoBehaviour
         GameEvents.OnTimerRanOut -= PauseTimer;
         GameEvents.OnExitLevel -= PauseTimer;
 
+
         GameEvents.OnNewSceneLoaded -= ResetTimer;
         //GameEvents.OnExitLevel -= NextTimer;
     }
@@ -72,7 +73,7 @@ public class TimerManager : MonoBehaviour
             if (timeLeft <= 0f && !timerRestarted)
             {
                 timerRestarted = true;
-                Debug.Log("Timer ran out");
+                //Debug.Log("Timer ran out");
                 GameEvents.TimerRanOut();
             }
 
@@ -143,7 +144,7 @@ public class TimerManager : MonoBehaviour
             DeactivateTimer();
         }
 
-        Debug.Log("TimerReset, current timeMax = " + timeMax);
+        //Debug.Log("TimerReset, current timeMax = " + timeMax);
     }
 
     // -------------------- TIMER VISUAL -------------------------
@@ -161,13 +162,13 @@ public class TimerManager : MonoBehaviour
     {
         candleIsOn = true;
         totalUI.SetActive(true);
-        Debug.Log("Candle Turned on");
+        //Debug.Log("Candle Turned on");
     }
 
     private void DeactivateTimer()
     {
         candleIsOn = false;
         totalUI.SetActive(false);
-        Debug.Log("Candle Turned off");
+        //Debug.Log("Candle Turned off");
     }
 }

@@ -607,7 +607,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da461b3bafff3044482753f1692ada5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypeWriterEffect
-  charactersPerSecond: 20
   interpunctionDelay: 0.5
   quickSkip: 0
   skipSpeedup: 5
@@ -799,7 +798,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da461b3bafff3044482753f1692ada5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TypeWriterEffect
-  charactersPerSecond: 20
   interpunctionDelay: 0.5
   quickSkip: 0
   skipSpeedup: 5
@@ -1957,7 +1955,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4660190035125827409, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
       insertIndex: 2
       addedObject: {fileID: 3546780720253336195}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 615933529297329673, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7177299005588257908}
   m_SourcePrefab: {fileID: 100100000, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
 --- !u!224 &1720584322662269978 stripped
 RectTransform:
@@ -1980,3 +1981,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41f9407d0c5db0545962500f68087079, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutSceneScripts
+--- !u!1 &6899743594645318978 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 615933529297329673, guid: bf2190392a128ec41872c75ea3d2d3ea, type: 3}
+  m_PrefabInstance: {fileID: 6290662771668906827}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7177299005588257908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6899743594645318978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da461b3bafff3044482753f1692ada5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TypeWriterEffect
+  interpunctionDelay: 0.1
+  quickSkip: 0
+  skipSpeedup: 5
+  sendDoneDelay: 0.25

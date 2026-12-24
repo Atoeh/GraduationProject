@@ -110,8 +110,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6839273665478498032, guid: 2e6dd032e3df91f419f9e1fcafafbdf2, type: 3}
       propertyPath: m_text
-      value: 'Gather as much loot as you can, the minimum you need to reach is the
-        quota but the more you have the better. '
+      value: Gather as much LOOT as you can. Your goal is to at least collect 270
+        coins worth of LOOT but the more the better!
       objectReference: {fileID: 0}
     - target: {fileID: 7662555150376864139, guid: 2e6dd032e3df91f419f9e1fcafafbdf2, type: 3}
       propertyPath: m_text

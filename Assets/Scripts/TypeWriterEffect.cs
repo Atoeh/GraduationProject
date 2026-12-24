@@ -19,8 +19,8 @@ public class TypeWriterEffect : MonoBehaviour
     private WaitForSeconds _interpunctuationDelay;
 
     [Header("Typewriter Effect Settings")]
-    [SerializeField] private float charactersPerSecond = 100;
-    [SerializeField] private float interpunctionDelay = 0.3f;
+    private float charactersPerSecond = 33f;
+    [SerializeField] private float interpunctionDelay = 0.1f;
 
 
     // Skipping functionality
